@@ -123,3 +123,73 @@ agents:
 
 golden:
   root: .claude/golden
+
+# What /flow:audit-ux walks and what /flow:plan-feature designs against (flow 0.11). The gem has no product of its own: the
+# walkable thing is the dev kit's catalog. Start it with `bin/demo --port 3055` (pinned: without --port it picks a free one).
+ux:
+  base_url: http://127.0.0.1:3055
+  viewports: [desktop]         # developers evaluating a gem; the component list is hidden below lg today
+  sign_in: null                # no accounts, no database
+  # no reset: nothing is saved (the theme panel is a live preview a reload restores)
+  conventions: >
+    One page, alphabetical: every component is a card with its live example, reached from the component list by anchor; no
+    categories, no search. Colours only through semantic theme tokens, light and dark both supported. A theme change is a live
+    preview that is never saved; the way out is copying the CSS.
+  skills: [design-system, accessibility]
+  plan: advised
+  surfaces: ["lib/chadcn/**/*", "app/javascript/**/*", "app/assets/**/*", "dev/dummy/app/**/*"]
+  personas:
+    - id: rails-dev
+      description: >
+        A Rails developer deciding whether to adopt the gem, who knows shadcn/ui by its React component names ("Dialog",
+        "Combobox") and a theme preset by its name ("slate"). Holds nothing else; types nothing from a document.
+  features:
+    - id: catalog
+      tasks:
+        - id: find-component
+          goal: "See what the Combobox looks like"
+          persona: rails-dev
+          priority: 1
+          start: /
+          resume_from: /        # one page: the work happens where the visit begins
+          done_when: "the Combobox card with its live example is in view"
+          budget: {clicks: 2}
+        - id: try-overlay
+          goal: "Open a dialog and close it again to check it behaves like shadcn's"
+          persona: rails-dev
+          priority: 1
+          start: /
+          resume_from: /        # one page: the work happens where the visit begins
+          done_when: "the dialog opened over the page and is closed again, the catalog still in place"
+          budget: {clicks: 4}
+        - id: try-select
+          goal: "Pick an option in a select and see it chosen"
+          persona: rails-dev
+          priority: 2
+          start: /
+          resume_from: /        # one page: the work happens where the visit begins
+          done_when: "the select shows the picked option"
+    - id: theme
+      tasks:
+        - id: preview-preset
+          goal: "See the components in the slate theme, in dark mode"
+          persona: rails-dev
+          priority: 1
+          start: /
+          resume_from: /design-system/theme-panel
+          done_when: "the page is dark and the theme selector shows slate"
+          budget: {clicks: 4}
+        - id: copy-theme-css
+          goal: "Take the theme you are looking at home as CSS for your own app"
+          persona: rails-dev
+          priority: 2
+          start: /
+          resume_from: /design-system/theme-panel
+          done_when: "the page says the CSS was copied"
+        - id: change-radius
+          goal: "Make the corners rounder"
+          persona: rails-dev
+          priority: 3
+          start: /
+          resume_from: /design-system/theme-panel
+          done_when: "the corners of the previewed components are visibly rounder"
