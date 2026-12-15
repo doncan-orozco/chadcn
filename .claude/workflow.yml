@@ -18,6 +18,9 @@ stack: >
   file is on the Gem track: `ruby-gem-conventions` + `naming-conventions` always; app layer skills (controller,
   operation-pattern, presenter-pattern, models, pundit-auth, i18n) do not exist here. Run gates with
   `env -u BUNDLE_GEMFILE LANG=en_US.UTF-8` when the shell exports something else.
+  Per-worktree test environment: there is no database, and `bin/test-js` and the parity runs start their own dev servers
+  on free ports with their state under this checkout's `tmp/shadcn-port/`, so worktrees run their gates at the same time.
+  Per-worktree setup: `bundle install` and `npm ci` in `dev/react-shadcn-catalog`.
 
 repos:
   - id: gem
